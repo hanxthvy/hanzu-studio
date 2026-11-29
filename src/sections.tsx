@@ -352,19 +352,19 @@ export function Contact() {
     <section id="kontak" aria-labelledby="kontak-title" className="border-t border-hairline">
       <div
         aria-label={banner.label}
-        className="w-full overflow-visible pt-[max(2.5rem,6vw)] pb-[max(2.5rem,5.5vw)] [&>div]:min-h-0"
+        className="w-full overflow-visible pt-[max(0.65rem,1.4vw)] pb-0 mb-[-4vw] [&>div]:min-h-0"
       >
         <CurvedLoop
           marqueeText={banner.text}
           separator={banner.separator}
           separatorColor="#ff7a17"
           shape="arc"
-          curveAmount={190}
+          curveAmount={95}
           speed={1.4}
           direction="left"
-          fontSize={88}
+          fontSize={44}
           fontWeight={400}
-          letterSpacing={-2}
+          letterSpacing={-1}
           edgeFade={0.12}
           scrollBoost={1.2}
           interactive
@@ -375,7 +375,7 @@ export function Contact() {
       </div>
 
       <div
-        className={`${wrap} grid gap-10 py-[clamp(3.5rem,7vw,6rem)] lg:grid-cols-[1.35fr_0.65fr] lg:gap-16`}
+        className={`${wrap} grid gap-10 pt-[clamp(1rem,2.2vw,2rem)] pb-[clamp(3.5rem,7vw,6rem)] lg:grid-cols-[1.35fr_0.65fr] lg:gap-16`}
       >
         <div>
           <p className={`${eyebrow} text-mute`}>{contact.eyebrow}</p>
