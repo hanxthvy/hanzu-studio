@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import type { ReactElement } from 'react'
 import GlassSurface from './components/GlassSurface'
+import { onAnchorClick } from './scroll'
 
 type Tab = {
   label: string
@@ -110,25 +111,28 @@ export default function MobileTabs() {
   }, [])
 
   return (
-    <div className="tabbar-shell">
+    <div className="fixed inset-x-3 bottom-[calc(12px+env(safe-area-inset-bottom,0px))] z-[60] md:hidden">
       <GlassSurface
         width="100%"
-        height={62}
-        borderRadius={31}
-        distortionScale={-180}
+        height={76}
+        borderRadius={38}
+        distortionScale={70}
         displace={0.5}
         backgroundOpacity={0.1}
         saturation={1.1}
       >
-        <nav className="tabbar" aria-label="Navigasi bagian">
+        <nav aria-label="Navigasi bagian" className="flex h-full w-full items-stretch gap-0.5">
           {tabs.map((tab) => {
             const isActive = active === tab.href.slice(1)
             return (
               <a
                 key={tab.href}
                 href={tab.href}
-                className={isActive ? 'tab is-active' : 'tab'}
+                onClick={onAnchorClick}
                 aria-current={isActive ? 'true' : undefined}
+                className={`flex min-w-0 flex-1 flex-col items-center justify-center gap-[3px] rounded-full text-[0.625rem] leading-none tracking-[0.02em] transition-colors ${
+                  isActive ? 'bg-white/10 text-ink' : 'text-mute hover:text-body'
+                }`}
               >
                 {tab.icon}
                 <span>{tab.label}</span>

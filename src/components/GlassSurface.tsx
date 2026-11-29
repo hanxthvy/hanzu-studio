@@ -1,6 +1,5 @@
 import { useEffect, useState, useRef, useId } from 'react'
 import type { CSSProperties, ReactNode, RefObject } from 'react'
-import './GlassSurface.css'
 
 export type GlassSurfaceChannel = 'R' | 'G' | 'B';
 
@@ -893,11 +892,11 @@ const GlassSurface = ({
   return (
     <div
       ref={containerRef}
-      className={`glass-surface ${className}`}
+      className={`relative flex items-center justify-center overflow-hidden transition-opacity duration-[260ms] ease-out focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:[outline-color:light-dark(#007aff,#0a84ff)] ${className}`}
       style={containerStyle}
     >
       <svg
-        className="glass-surface__filter"
+        className="pointer-events-none absolute inset-0 -z-10 h-full w-full opacity-0"
         xmlns="http://www.w3.org/2000/svg"
       >
         <defs>
@@ -954,13 +953,13 @@ const GlassSurface = ({
         <canvas
           ref={canvasRef}
           aria-hidden="true"
-          className="glass-surface__canvas"
+          className="pointer-events-none absolute inset-0 h-full w-full rounded-[inherit]"
         />
       )}
       {webgl && (
         <span
           aria-hidden="true"
-          className="glass-surface__frame"
+          className="pointer-events-none absolute inset-0 rounded-[inherit]"
           style={{
             background: `light-dark(hsl(0 0% 100% / ${backgroundOpacity}), hsl(0 0% 0% / ${backgroundOpacity}))`,
             boxShadow: outline ? 'none' : FRAME_SHADOW
@@ -970,14 +969,14 @@ const GlassSurface = ({
       {frosted && (
         <span
           aria-hidden="true"
-          className="glass-surface__sheen"
+          className="pointer-events-none absolute inset-0 rounded-[inherit]"
           style={{ background: SHEEN }}
         />
       )}
       {frosted && !outline && (
         <span
           aria-hidden="true"
-          className="glass-surface__rim"
+          className="pointer-events-none absolute inset-0 rounded-[inherit] p-[3px]"
           style={{
             background: RIM,
             WebkitMask: RING,
@@ -990,7 +989,7 @@ const GlassSurface = ({
       {outline && (
         <span
           aria-hidden="true"
-          className="glass-surface__glow"
+          className="pointer-events-none absolute inset-0"
           style={{
             background: frosted ? GLOW.fallback : GLOW.svg,
             WebkitMaskImage: `url(${outline.glow})`,
@@ -1003,7 +1002,7 @@ const GlassSurface = ({
       {outline && (
         <span
           aria-hidden="true"
-          className="glass-surface__line"
+          className="pointer-events-none absolute inset-0"
           style={{
             background: frosted ? LINE.fallback : LINE.svg,
             WebkitMaskImage: `url(${outline.line})`,
@@ -1014,7 +1013,7 @@ const GlassSurface = ({
         />
       )}
 
-      <div className="glass-surface__content">
+      <div className="relative z-[1] flex h-full w-full items-center justify-center rounded-[inherit] p-2">
         {children}
       </div>
     </div>
