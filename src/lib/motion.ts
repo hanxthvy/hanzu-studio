@@ -8,10 +8,12 @@ const reduced = () =>
   typeof window !== 'undefined' &&
   window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
+const hiddenTab = () => typeof document !== 'undefined' && document.visibilityState === 'hidden'
+
 /** Animasi masuk untuk elemen bertanda data-reveal dan grup data-reveal-group. */
 export function useScrollReveal() {
   useEffect(() => {
-    if (reduced()) return
+    if (reduced() || hiddenTab()) return
 
     const ctx = gsap.context(() => {
       gsap.utils.toArray<HTMLElement>('[data-reveal]').forEach((el) => {
@@ -48,14 +50,13 @@ export function useScrollReveal() {
 /** Urutan masuk untuk hero. */
 export function useHeroIntro(scope: React.RefObject<HTMLElement | null>) {
   useEffect(() => {
-    if (reduced() || !scope.current) return
+    if (reduced() || hiddenTab() || !scope.current) return
 
     const ctx = gsap.context(() => {
       const timeline = gsap.timeline({ defaults: { ease: 'expo.out' } })
       timeline
         .from('[data-hero-eyebrow]', { y: 12, opacity: 0, duration: 0.6 })
-        .from('[data-hero-line]', { yPercent: 114, duration: 1.05, stagger: 0.085 }, 0.08)
-        .from('[data-hero-fade]', { y: 16, opacity: 0, duration: 0.8, stagger: 0.12 }, 0.4)
+        .from('[data-hero-fade]', { y: 16, opacity: 0, duration: 0.8, stagger: 0.12 }, 0.45)
     }, scope)
 
     return () => ctx.revert()

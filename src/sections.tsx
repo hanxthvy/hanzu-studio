@@ -1,6 +1,7 @@
 import { useRef } from 'react'
 import type { ReactNode } from 'react'
 import FaqItem from './FaqItem'
+import FoldText from './components/FoldText'
 import { useHeroIntro } from './lib/motion'
 import {
   contact,
@@ -47,17 +48,29 @@ export function Hero() {
       >
         <p data-hero-eyebrow className={`${eyebrow} text-body`}>{hero.eyebrow}</p>
 
-        <h1
-          id="hero-title"
-          className="mt-5 max-w-[20ch] text-[clamp(2.35rem,6vw,5.5rem)] leading-[1.02] font-normal tracking-[-0.042em] text-ink [text-wrap:balance]"
-        >
-          {hero.headline.map((line) => (
-            <span className="block overflow-hidden pb-[0.06em]" key={line}>
-              <span data-hero-line className="block">
-                {line}
-              </span>
-            </span>
-          ))}
+        <h1 id="hero-title" className="mt-5 w-full max-w-[62rem] text-ink">
+          <FoldText
+            text={hero.headline.join('\n')}
+            splitBy="char"
+            hinge="top"
+            foldStyle="paper"
+            trigger="mount"
+            foldAngle={92}
+            duration={0.65}
+            stagger={0.04}
+            staggerFrom="start"
+            ease="power3.out"
+            loopDelay={1.4}
+            hoverRefold
+            refoldRadius={150}
+            refoldAngle={45}
+            perspective={700}
+            creaseShading={0.55}
+            fontSize="clamp(2.05rem,6vw,5.5rem)"
+            fontWeight={400}
+            color="#ffffff"
+            className="block !leading-[1.04] !tracking-[-0.042em]"
+          />
         </h1>
 
         <p data-hero-fade className="mt-6 max-w-[50ch] text-[1.0625rem] leading-relaxed text-body">
