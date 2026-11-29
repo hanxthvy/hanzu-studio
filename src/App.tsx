@@ -40,6 +40,8 @@ function App() {
             distortionScale={70}
             displace={0.5}
             backgroundOpacity={0.1}
+            greenOffset={5}
+            blueOffset={10}
             saturation={1.1}
           >
             <div className="flex h-full w-full items-center justify-between gap-6 px-2">

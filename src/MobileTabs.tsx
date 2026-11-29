@@ -119,6 +119,8 @@ export default function MobileTabs() {
         distortionScale={70}
         displace={0.5}
         backgroundOpacity={0.1}
+        greenOffset={5}
+        blueOffset={10}
         saturation={1.1}
       >
         <nav aria-label="Navigasi bagian" className="flex h-full w-full items-stretch gap-0.5">
