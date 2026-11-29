@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { motion } from 'motion/react'
 import type { ReactElement } from 'react'
 import GlassSurface from './components/GlassSurface'
 import { onAnchorClick } from './scroll'
@@ -132,12 +133,20 @@ export default function MobileTabs() {
                 href={tab.href}
                 onClick={onAnchorClick}
                 aria-current={isActive ? 'true' : undefined}
-                className={`flex min-w-0 flex-1 flex-col items-center justify-center gap-[3px] rounded-full text-[0.625rem] leading-none tracking-[0.02em] transition-colors ${
-                  isActive ? 'bg-white/10 text-ink' : 'text-mute hover:text-body'
+                className={`relative flex min-w-0 flex-1 flex-col items-center justify-center gap-[3px] rounded-full text-[0.625rem] leading-none tracking-[0.02em] transition-colors ${
+                  isActive ? 'text-ink' : 'text-mute hover:text-body'
                 }`}
               >
-                {tab.icon}
-                <span>{tab.label}</span>
+                {isActive && (
+                  <motion.span
+                    layoutId="tab-highlight"
+                    aria-hidden="true"
+                    className="absolute inset-0 rounded-full bg-white/10"
+                    transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                  />
+                )}
+                <span className="relative">{tab.icon}</span>
+                <span className="relative">{tab.label}</span>
               </a>
             )
           })}

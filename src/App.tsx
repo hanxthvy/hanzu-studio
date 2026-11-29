@@ -2,6 +2,7 @@ import { projects, studio, waLink } from './content'
 import GlassSurface from './components/GlassSurface'
 import MobileTabs from './MobileTabs'
 import { Contact, Faq, Hero, Manifesto, Plans, Process, Projects, Services } from './sections'
+import { useScrollReveal } from './lib/motion'
 import { onAnchorClick } from './scroll'
 import { pillGhost, pillSm, wrap } from './ui'
 
@@ -20,6 +21,8 @@ const [firstWord, ...restWords] = studio.name.split(' ')
 const lastWord = restWords.join(' ')
 
 function App() {
+  useScrollReveal()
+
   return (
     <>
       <a
