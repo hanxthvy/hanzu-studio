@@ -1,5 +1,7 @@
 import type { ReactNode } from 'react'
+import CurvedLoop from './components/CurvedLoop'
 import {
+  banner,
   contact,
   faq,
   hero,
@@ -403,6 +405,34 @@ export function Contact() {
           </div>
         </dl>
       </div>
+    </section>
+  )
+}
+
+export function Banner() {
+  return (
+    <section
+      aria-label={banner.label}
+      className="flex h-[58vh] min-h-[300px] items-center border-y border-hairline [&>div]:h-full [&>div]:min-h-0"
+    >
+      <CurvedLoop
+        marqueeText={banner.text}
+        separator={banner.separator}
+        separatorColor="#ff7a17"
+        shape="arc"
+        curveAmount={560}
+        speed={1.6}
+        direction="left"
+        fontSize={132}
+        fontWeight={400}
+        letterSpacing={-3}
+        edgeFade={0.18}
+        scrollBoost={1.2}
+        interactive
+        pauseOnHover={false}
+        color="#ffffff"
+        className="font-sans"
+      />
     </section>
   )
 }

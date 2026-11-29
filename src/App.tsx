@@ -1,7 +1,7 @@
 import { projects, studio, waLink } from './content'
 import GlassSurface from './components/GlassSurface'
 import MobileTabs from './MobileTabs'
-import { Contact, Faq, Hero, Manifesto, Plans, Process, Projects, Services } from './sections'
+import { Banner, Contact, Faq, Hero, Manifesto, Plans, Process, Projects, Services } from './sections'
 import { onAnchorClick } from './scroll'
 import { pillGhost, pillSm, wrap } from './ui'
 
@@ -82,6 +82,7 @@ function App() {
         <Projects />
         <Process />
         <Faq />
+        <Banner />
         <Contact />
       </main>
 
