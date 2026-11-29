@@ -58,21 +58,17 @@ export const waLink = (text: string): string =>
 
 export const hero = {
   eyebrow: 'Jasa pembuatan website',
-  headline: ['Website yang membuat', 'orang percaya', 'sebelum kamu bicara.'],
-  lead: 'Saya merancang dan membangun website untuk usaha kecil dan menengah. Rapi, cepat dibuka, dan bisa kamu perbarui sendiri tanpa menunggu developer.',
+  headline: ['Website yang membuat', 'orang percaya.'],
+  lead: 'Saya merancang dan membangun website untuk usaha kecil dan menengah. Rapi, cepat dibuka, dan tetap bisa kamu perbarui sendiri.',
   primary: { label: 'Konsultasi gratis', message: 'Halo, saya mau tanya soal pembuatan website.' },
   secondary: { label: 'Lihat paket', href: '#paket' },
-  sheet: {
-    title: 'Ringkasan kerja',
-    rows: [
-      { label: 'Cocok untuk', value: 'UMKM, toko, jasa' },
-      { label: 'Waktu kerja', value: '7 sampai 28 hari' },
-      { label: 'Mulai dari', value: 'Rp1.500.000' },
-      { label: 'Revisi', value: '2 sampai 3 putaran' },
-      { label: 'Garansi bug', value: '30 sampai 60 hari' },
-    ],
-    foot: 'Penawaran tertulis sebelum mulai. Harga tidak berubah di tengah jalan.',
-  },
+  facts: [
+    { label: 'Cocok untuk', value: 'UMKM, toko, jasa' },
+    { label: 'Waktu kerja', value: '7 sampai 28 hari' },
+    { label: 'Mulai dari', value: 'Rp1.500.000' },
+    { label: 'Garansi bug', value: '30 sampai 60 hari' },
+  ],
+  foot: 'Penawaran tertulis sebelum mulai. Harga tidak berubah di tengah jalan.',
 }
 
 export const manifesto = {

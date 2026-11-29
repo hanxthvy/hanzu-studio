@@ -26,8 +26,8 @@ const WhatsAppLink = ({ message, children, className = 'btn' }: WhatsAppLinkProp
 
 export function Hero() {
   return (
-    <section className="hero" aria-labelledby="hero-title">
-      <div>
+    <>
+      <section className="hero" aria-labelledby="hero-title">
         <p className="eyebrow">{hero.eyebrow}</p>
         <h1 id="hero-title">
           {hero.headline.map((line, i) => (
@@ -45,22 +45,20 @@ export function Hero() {
             {hero.secondary.label}
           </a>
         </div>
-      </div>
+      </section>
 
-      <aside className="sheet" aria-label={hero.sheet.title}>
-        <p className="sheet-title">{hero.sheet.title}</p>
-        <dl>
-          {hero.sheet.rows.map((row) => (
-            <div className="sheet-row" key={row.label}>
-              <dt className="sheet-label">{row.label}</dt>
-              <span className="sheet-leader" aria-hidden="true" />
-              <dd className="sheet-value">{row.value}</dd>
+      <section className="facts" aria-label="Ringkasan kerja">
+        <dl className="facts-inner">
+          {hero.facts.map((fact) => (
+            <div className="fact" key={fact.label}>
+              <dt>{fact.label}</dt>
+              <dd>{fact.value}</dd>
             </div>
           ))}
         </dl>
-        <p className="sheet-foot">{hero.sheet.foot}</p>
-      </aside>
-    </section>
+        <p className="facts-foot">{hero.foot}</p>
+      </section>
+    </>
   )
 }
 

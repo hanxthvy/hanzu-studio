@@ -1,5 +1,6 @@
-import { useEffect, useState } from 'react'
 import { projects, studio, waLink } from './content'
+import GlassSurface from './components/GlassSurface'
+import MobileTabs from './MobileTabs'
 import { Contact, Faq, Hero, Manifesto, Plans, Process, Projects, Services } from './sections'
 
 type NavItem = { label: string; href: string }
@@ -17,19 +18,6 @@ const [firstWord, ...restWords] = studio.name.split(' ')
 const lastWord = restWords.join(' ')
 
 function App() {
-  const [menuOpen, setMenuOpen] = useState(false)
-
-  useEffect(() => {
-    if (!menuOpen) return
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setMenuOpen(false)
-    }
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [menuOpen])
-
-  const closeMenu = () => setMenuOpen(false)
-
   return (
     <>
       <a className="skip" href="#konten">
@@ -37,55 +25,37 @@ function App() {
       </a>
 
       <header className="site-header">
-        <div className="header-inner">
-          <a className="wordmark" href="#atas" onClick={closeMenu}>
-            {firstWord} <span className="soft">{lastWord}</span>
-          </a>
-
-          <nav className="nav" aria-label="Navigasi utama">
-            {navItems.map((item) => (
-              <a key={item.href} href={item.href}>
-                {item.label}
-              </a>
-            ))}
-          </nav>
-
-          <div className="header-actions">
-            <a className="btn" href={waLink(ctaMessage)} target="_blank" rel="noopener noreferrer">
-              Konsultasi
-            </a>
-            <button
-              type="button"
-              className="menu-toggle"
-              aria-expanded={menuOpen}
-              aria-controls="menu-ponsel"
-              aria-label={menuOpen ? 'Tutup menu' : 'Buka menu'}
-              onClick={() => setMenuOpen((open) => !open)}
-            >
-              <span className="bars" aria-hidden="true" />
-            </button>
-          </div>
-        </div>
-
-        <div className="mobile-nav" id="menu-ponsel" data-open={menuOpen}>
-          <ul>
-            {navItems.map((item) => (
-              <li key={item.href}>
-                <a href={item.href} onClick={closeMenu}>
-                  {item.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-          <a
-            className="btn btn-primary btn-block"
-            href={waLink(ctaMessage)}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={closeMenu}
+        <div className="header-wrap">
+          <GlassSurface
+            className="header-glass"
+            width="100%"
+            height={62}
+            borderRadius={31}
+            distortionScale={-180}
+            displace={0.5}
+            backgroundOpacity={0.1}
+            saturation={1.1}
           >
-            Konsultasi gratis
-          </a>
+            <div className="header-inner">
+              <a className="wordmark" href="#atas">
+                {firstWord} <span className="soft">{lastWord}</span>
+              </a>
+
+              <nav className="nav" aria-label="Navigasi utama">
+                {navItems.map((item) => (
+                  <a key={item.href} href={item.href}>
+                    {item.label}
+                  </a>
+                ))}
+              </nav>
+
+              <div className="header-actions">
+                <a className="btn" href={waLink(ctaMessage)} target="_blank" rel="noopener noreferrer">
+                  Konsultasi
+                </a>
+              </div>
+            </div>
+          </GlassSurface>
         </div>
       </header>
 
@@ -112,6 +82,8 @@ function App() {
           <a href="#kontak">Kontak</a>
         </nav>
       </footer>
+
+      <MobileTabs />
     </>
   )
 }
