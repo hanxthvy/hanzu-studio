@@ -351,6 +351,30 @@ export function Contact() {
   return (
     <section id="kontak" aria-labelledby="kontak-title" className="border-t border-hairline">
       <div
+        aria-label={banner.label}
+        className="w-full overflow-visible pt-[5.5rem] pb-[5.5rem] [&>div]:min-h-0"
+      >
+        <CurvedLoop
+          marqueeText={banner.text}
+          separator={banner.separator}
+          separatorColor="#ff7a17"
+          shape="arc"
+          curveAmount={260}
+          speed={1.4}
+          direction="left"
+          fontSize={112}
+          fontWeight={400}
+          letterSpacing={-3}
+          edgeFade={0.12}
+          scrollBoost={1.2}
+          interactive
+          pauseOnHover={false}
+          color="#ffffff"
+          className="font-sans"
+        />
+      </div>
+
+      <div
         className={`${wrap} grid gap-10 py-[clamp(3.5rem,7vw,6rem)] lg:grid-cols-[1.35fr_0.65fr] lg:gap-16`}
       >
         <div>
@@ -405,34 +429,6 @@ export function Contact() {
           </div>
         </dl>
       </div>
-    </section>
-  )
-}
-
-export function Banner() {
-  return (
-    <section
-      aria-label={banner.label}
-      className="flex h-[58vh] min-h-[300px] items-center border-y border-hairline [&>div]:h-full [&>div]:min-h-0"
-    >
-      <CurvedLoop
-        marqueeText={banner.text}
-        separator={banner.separator}
-        separatorColor="#ff7a17"
-        shape="arc"
-        curveAmount={560}
-        speed={1.6}
-        direction="left"
-        fontSize={132}
-        fontWeight={400}
-        letterSpacing={-3}
-        edgeFade={0.18}
-        scrollBoost={1.2}
-        interactive
-        pauseOnHover={false}
-        color="#ffffff"
-        className="font-sans"
-      />
     </section>
   )
 }
