@@ -10,7 +10,6 @@ import {
   manifesto,
   plans,
   process,
-  proof,
   projects,
   services,
   studio,
@@ -340,55 +339,6 @@ export function Plans() {
           </span>
         ))}
       </div>
-    </section>
-  )
-}
-
-export function Proof() {
-  return (
-    <section id="kerja" aria-labelledby="kerja-title" className={`${wrap} py-[clamp(3.5rem,6.5vw,5rem)]`}>
-      <div data-reveal className="flex flex-wrap items-end justify-between gap-x-12 gap-y-5 border-b border-hairline pb-7">
-        <div>
-          <p className={`${eyebrow} text-mute`}>{proof.eyebrow}</p>
-          <h2 id="kerja-title" className={h2}>
-            {proof.title}
-          </h2>
-        </div>
-        <p className={headNote}>{proof.lead}</p>
-      </div>
-
-      <div data-reveal-group className="mt-8 grid gap-4 lg:grid-cols-[1.65fr_0.85fr]">
-        {proof.shots.map((shot, i) => (
-          <figure
-            key={shot.src}
-            data-reveal-item
-            className={`overflow-hidden rounded-lg border border-hairline bg-surface ${
-              i === 0 ? '' : 'lg:row-span-1'
-            }`}
-          >
-            <div className="flex items-center gap-2 border-b border-hairline px-4 py-2.5">
-              <span className="h-1.5 w-1.5 rounded-full bg-white/25" />
-              <span className="h-1.5 w-1.5 rounded-full bg-white/25" />
-              <span className="h-1.5 w-1.5 rounded-full bg-white/25" />
-              <span className="ml-2 truncate font-mono text-[0.6875rem] uppercase tracking-[0.08em] text-mute">
-                {shot.label}
-              </span>
-            </div>
-            <img
-              src={shot.src}
-              alt={`Tangkapan layar ${shot.label}`}
-              width={i === 0 ? 1440 : 390}
-              height={i === 0 ? 900 : 844}
-              loading="lazy"
-              className={`w-full object-cover object-top ${i === 0 ? 'aspect-[16/10]' : 'aspect-[4/5] lg:mt-0'}`}
-            />
-          </figure>
-        ))}
-      </div>
-
-      <p data-reveal className="mt-4 text-[0.8125rem] text-mute">
-        {proof.note}
-      </p>
     </section>
   )
 }

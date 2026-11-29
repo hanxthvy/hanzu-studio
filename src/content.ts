@@ -256,16 +256,6 @@ export const contact = {
 }
 
 
-export const proof = {
-  eyebrow: 'Bukti',
-  title: 'Bukan cuma klaim di halaman ini',
-  lead: 'Salah satu yang sudah jalan: HydraScript, dokumentasi untuk framework yang saya tulis sendiri. Situs statis, dibangun dengan cara yang sama seperti yang saya tawarkan di sini.',
-  shots: [
-    { src: '/contoh/hydrascript.png', label: 'hydrascript, tampilan desktop', year: '2026' },
-    { src: '/contoh/hydrascript-ponsel.png', label: 'hydrascript, tampilan ponsel', year: '2026' },
-  ],
-  note: 'Screenshot diambil langsung dari situsnya, bukan gambar tempelan.',
-}
 
 // Diisi setelah ada proyek nyata. Selama kosong, bagiannya tidak ditampilkan.
 export const projects: Project[] = []

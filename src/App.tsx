@@ -1,7 +1,7 @@
 import { projects, studio, waLink } from './content'
 import GlassSurface from './components/GlassSurface'
 import MobileTabs from './MobileTabs'
-import { Contact, Faq, Hero, Manifesto, Plans, Process, Proof, Projects, Services } from './sections'
+import { Contact, Faq, Hero, Manifesto, Plans, Process, Projects, Services } from './sections'
 import { useScrollReveal } from './lib/motion'
 import { onAnchorClick } from './scroll'
 import { pillGhost, pillSm, wrap } from './ui'
@@ -10,7 +10,6 @@ type NavItem = { label: string; href: string }
 
 const navItems: NavItem[] = [
   { label: 'Layanan', href: '#layanan' },
-  { label: 'Bukti', href: '#kerja' },
   { label: 'Paket', href: '#paket' },
   ...(projects.length ? [{ label: 'Kerja', href: '#kerja' }] : []),
   { label: 'Proses', href: '#proses' },
@@ -82,7 +81,6 @@ function App() {
       <main id="konten">
         <div id="atas" />
         <Hero />
-        <Proof />
         <Manifesto />
         <Services />
         <Plans />
