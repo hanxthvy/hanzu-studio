@@ -58,8 +58,8 @@ export const waLink = (text: string): string =>
 
 export const hero = {
   eyebrow: 'Jasa pembuatan website',
-  headline: ['Website yang bikin orang', 'percaya pada bisnismu.'],
-  lead: 'Saya membantu UMKM membangun website yang terlihat profesional, cepat diakses, dan mudah kamu kelola sendiri.',
+  headline: ['Bangun kepercayaan,', 'mulai dari website.'],
+  lead: 'Dari menyusun tampilan sampai website siap dipakai, saya bantu bisnismu punya tempat online yang bisa diandalkan.',
   primary: { label: 'Konsultasikan kebutuhanmu', message: 'Halo, saya mau tanya soal pembuatan website.' },
   secondary: { label: 'Lihat pilihan paket', href: '#paket' },
   facts: [
