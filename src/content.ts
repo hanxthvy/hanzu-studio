@@ -241,12 +241,6 @@ export const contact = {
   second: { label: 'Kirim email', href: `mailto:${studio.email}` },
 }
 
-export const banner = {
-  text: 'Desain Bangun Luncurkan Rawat',
-  separator: '✦',
-  label: 'Alur kerja',
-}
-
 // Diisi setelah ada proyek nyata. Selama kosong, bagiannya tidak ditampilkan.
 export const projects: Project[] = []
 // contoh isi:

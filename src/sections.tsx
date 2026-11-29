@@ -1,7 +1,5 @@
 import type { ReactNode } from 'react'
-import CurvedLoop from './components/CurvedLoop'
 import {
-  banner,
   contact,
   faq,
   hero,
@@ -351,31 +349,7 @@ export function Contact() {
   return (
     <section id="kontak" aria-labelledby="kontak-title" className="border-t border-hairline">
       <div
-        aria-label={banner.label}
-        className="w-full overflow-visible pt-[max(0.65rem,1.4vw)] pb-0 mb-[-4vw] [&>div]:min-h-0"
-      >
-        <CurvedLoop
-          marqueeText={banner.text}
-          separator={banner.separator}
-          separatorColor="#ff7a17"
-          shape="arc"
-          curveAmount={95}
-          speed={1.4}
-          direction="left"
-          fontSize={44}
-          fontWeight={400}
-          letterSpacing={-1}
-          edgeFade={0.12}
-          scrollBoost={1.2}
-          interactive
-          pauseOnHover={false}
-          color="#ffffff"
-          className="font-sans"
-        />
-      </div>
-
-      <div
-        className={`${wrap} grid gap-10 pt-[clamp(1rem,2.2vw,2rem)] pb-[clamp(3.5rem,7vw,6rem)] lg:grid-cols-[1.35fr_0.65fr] lg:gap-16`}
+        className={`${wrap} grid gap-10 py-[clamp(3.5rem,7vw,6rem)] lg:grid-cols-[1.35fr_0.65fr] lg:gap-16`}
       >
         <div>
           <p className={`${eyebrow} text-mute`}>{contact.eyebrow}</p>
