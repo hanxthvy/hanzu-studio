@@ -58,10 +58,10 @@ export const waLink = (text: string): string =>
 
 export const hero = {
   eyebrow: 'Jasa pembuatan website',
-  headline: ['Website yang membuat', 'orang percaya.'],
-  lead: 'Saya merancang dan membangun website untuk usaha kecil dan menengah. Rapi, cepat dibuka, dan tetap bisa kamu perbarui sendiri.',
-  primary: { label: 'Konsultasi gratis', message: 'Halo, saya mau tanya soal pembuatan website.' },
-  secondary: { label: 'Lihat paket', href: '#paket' },
+  headline: ['Website yang bikin orang', 'percaya pada bisnismu.'],
+  lead: 'Saya membantu UMKM membangun website yang terlihat profesional, cepat diakses, dan mudah kamu kelola sendiri.',
+  primary: { label: 'Konsultasikan kebutuhanmu', message: 'Halo, saya mau tanya soal pembuatan website.' },
+  secondary: { label: 'Lihat pilihan paket', href: '#paket' },
   facts: [
     { label: 'Cocok untuk', value: 'UMKM, toko, jasa' },
     { label: 'Waktu kerja', value: '7 sampai 28 hari' },
@@ -123,6 +123,7 @@ export const plans = {
   eyebrow: 'Paket',
   title: 'Paket',
   note: 'Semua paket memakai desain custom. Tidak ada tema jadi yang dipakai ulang.',
+  doubt: 'Belum yakin paket mana yang cocok? Kita bahas dulu, tanpa biaya.',
   common: [
     'Domain .com selama 1 tahun',
     'Hosting dan SSL selama 1 tahun',
@@ -131,7 +132,7 @@ export const plans = {
   ],
   items: [
     {
-      name: 'Dasar',
+      name: 'Hadir Online',
       for: 'Satu halaman, untuk usaha yang baru mulai serius.',
       price: 'Rp1.900.000',
       duration: '7 sampai 10 hari',
@@ -145,7 +146,7 @@ export const plans = {
       ],
     },
     {
-      name: 'Bisnis',
+      name: 'Bangun Bisnis',
       for: 'Beberapa halaman, kamu bisa mengubah isi sendiri.',
       price: 'Rp3.900.000',
       duration: '14 sampai 18 hari',
@@ -161,7 +162,7 @@ export const plans = {
       ],
     },
     {
-      name: 'Toko',
+      name: 'Jual Online',
       for: 'Jualan online dengan pembayaran dan ongkir otomatis.',
       price: 'Rp7.500.000',
       duration: '21 sampai 28 hari',
@@ -204,7 +205,8 @@ export const process = {
 
 export const faq = {
   eyebrow: 'Tanya jawab',
-  title: 'Pertanyaan yang sering masuk',
+  title: 'Sebelum mulai, biasanya ini yang ditanya',
+  note: 'Masih ada yang ingin kamu pastikan? Berikut beberapa hal yang paling sering ditanyakan.',
   items: [
     {
       q: 'Berapa lama pengerjaan sebenarnya?',

@@ -48,7 +48,7 @@ export function Hero() {
       >
         <p data-hero-eyebrow className={`${eyebrow} text-body`}>{hero.eyebrow}</p>
 
-        <h1 id="hero-title" className="mt-5 w-full max-w-[62rem] text-ink">
+        <h1 id="hero-title" className="mt-5 w-full max-w-[70rem] text-ink">
           <FoldText
             text={hero.headline.join('\n')}
             splitBy="char"
@@ -66,10 +66,10 @@ export function Hero() {
             refoldAngle={45}
             perspective={700}
             creaseShading={0.55}
-            fontSize="clamp(2.05rem,6vw,5.5rem)"
+            fontSize="clamp(1.8rem,6vw,5.5rem)"
             fontWeight={400}
             color="#ffffff"
-            className="block !leading-[1.04] !tracking-[-0.042em]"
+            className="block !leading-[1.05] !tracking-[-0.035em]"
           />
         </h1>
 
@@ -252,14 +252,21 @@ export function Plans() {
                 }`}
                 message={`Halo, saya tertarik paket ${plan.name} (${plan.price}).`}
               >
-                Ambil paket {plan.name}
+                Pilih paket {plan.name}
               </WhatsAppLink>
             </div>
           </div>
         ))}
       </div>
 
-      <div data-reveal className="mt-6 flex flex-wrap gap-x-7 gap-y-2 text-[0.8125rem] text-mute">
+      <p data-reveal className="mt-6 text-sm text-body">
+        {plans.doubt}{' '}
+        <a className="underline decoration-white/35 underline-offset-[0.25em] hover:decoration-white" href="#kontak">
+          Tanya dulu
+        </a>
+      </p>
+
+      <div data-reveal className="mt-4 flex flex-wrap gap-x-7 gap-y-2 text-[0.8125rem] text-mute">
         {plans.common.map((item) => (
           <span key={item} className={dashMarker}>
             {item}
@@ -345,6 +352,7 @@ export function Faq() {
             {faq.title}
           </h2>
         </div>
+        <p className={headNote}>{faq.note}</p>
       </div>
 
       <div data-reveal-group className="max-w-[76ch] border-t border-hairline">
