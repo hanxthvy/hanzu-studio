@@ -10,6 +10,7 @@ import {
   manifesto,
   plans,
   process,
+  proof,
   projects,
   services,
   studio,
@@ -56,8 +57,8 @@ export function Hero() {
             foldStyle="paper"
             trigger="mount"
             foldAngle={92}
-            duration={0.65}
-            stagger={0.04}
+            duration={0.5}
+            stagger={0.028}
             staggerFrom="start"
             ease="power3.out"
             loopDelay={1.4}
@@ -176,6 +177,8 @@ export function Services() {
 }
 
 export function Plans() {
+  const featuredIndex = plans.items.findIndex((plan) => plan.featured)
+
   return (
     <section id="paket" aria-labelledby="paket-title" className={`${wrap} py-[clamp(3.5rem,6.5vw,5rem)]`}>
       <div data-reveal className="flex flex-wrap items-end justify-between gap-x-12 gap-y-5 border-b border-hairline pb-7">
@@ -188,73 +191,137 @@ export function Plans() {
         <p className={headNote}>{plans.note}</p>
       </div>
 
-      <div data-reveal-group className="mt-8 grid gap-4 lg:grid-cols-3">
-        {plans.items.map((plan) => (
+      {/* Desktop: tabel perbandingan */}
+      <div data-reveal className="mt-8 hidden overflow-hidden rounded-lg border border-hairline lg:block">
+        <table className="w-full border-collapse text-left">
+          <caption className="sr-only">Perbandingan tiga paket pembuatan website</caption>
+          <thead>
+            <tr>
+              <th scope="col" className="w-[26%] border-b border-hairline px-5 py-5 align-bottom">
+                <span className="font-mono text-[0.6875rem] uppercase tracking-[0.1em] text-mute">
+                  Yang kamu dapat
+                </span>
+              </th>
+              {plans.items.map((plan, i) => (
+                <th
+                  key={plan.name}
+                  scope="col"
+                  className={`w-[24.6%] border-b border-l px-5 py-5 align-bottom ${
+                    i === featuredIndex
+                      ? 'border-white/15 bg-ink text-canvas'
+                      : 'border-hairline bg-surface'
+                  }`}
+                >
+                  <span className="block text-xl leading-tight tracking-[-0.02em]">{plan.name}</span>
+                  <span
+                    className={`mt-1.5 block text-xs leading-snug ${
+                      i === featuredIndex ? 'text-[rgb(10_10_10/0.62)]' : 'text-mute'
+                    }`}
+                  >
+                    {plan.for}
+                  </span>
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {plans.compare.map((row) => (
+              <tr key={row.label}>
+                <th
+                  scope="row"
+                  className={`border-b border-hairline px-5 py-3.5 text-left text-sm font-normal ${
+                    row.strong ? 'text-ink' : 'text-mute'
+                  }`}
+                >
+                  {row.label}
+                </th>
+                {row.values.map((value, i) => (
+                  <td
+                    key={`${row.label}-${i}`}
+                    className={`border-b border-l px-5 py-3.5 font-mono text-sm tabular-nums ${
+                      i === featuredIndex
+                        ? 'border-white/15 bg-ink text-[rgb(10_10_10/0.85)]'
+                        : 'border-hairline text-body'
+                    } ${row.strong ? 'text-base' : ''}`}
+                  >
+                    <span className={i === featuredIndex && row.strong ? 'text-canvas' : undefined}>
+                      {value}
+                    </span>
+                  </td>
+                ))}
+              </tr>
+            ))}
+            <tr>
+              <td className="px-5 py-5" />
+              {plans.items.map((plan, i) => (
+                <td
+                  key={`cta-${plan.name}`}
+                  className={`border-l px-5 py-5 ${
+                    i === featuredIndex ? 'border-white/15 bg-ink' : 'border-hairline bg-surface'
+                  }`}
+                >
+                  <WhatsAppLink
+                    className={`inline-flex min-h-10 w-full items-center justify-center rounded-full border px-4 py-2 text-sm transition-colors duration-200 ${
+                      i === featuredIndex
+                        ? 'border-canvas/30 text-canvas hover:border-canvas/50 hover:bg-canvas/5'
+                        : 'border-hairline-strong text-ink hover:border-white/45 hover:bg-surface-2'
+                    }`}
+                    message={`Halo, saya tertarik paket ${plan.name} (${plan.price}).`}
+                  >
+                    Pilih {plan.name}
+                  </WhatsAppLink>
+                </td>
+              ))}
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      {/* Ponsel: satu blok per paket */}
+      <div data-reveal-group className="mt-8 grid gap-4 lg:hidden">
+        {plans.items.map((plan, i) => (
           <div
             key={plan.name}
             data-reveal-item
-            className={`flex flex-col rounded-lg border p-6 ${
-              plan.featured ? 'border-ink bg-ink text-[rgb(10_10_10/0.68)]' : 'border-hairline bg-surface'
+            className={`rounded-lg border p-5 ${
+              i === featuredIndex ? 'border-ink bg-ink text-[rgb(10_10_10/0.82)]' : 'border-hairline bg-surface'
             }`}
           >
-            <h3
-              className={`text-2xl leading-tight tracking-[-0.02em] ${
-                plan.featured ? 'text-canvas' : 'text-ink'
-              }`}
-            >
+            <h3 className={`text-xl leading-tight ${i === featuredIndex ? 'text-canvas' : 'text-ink'}`}>
               {plan.name}
             </h3>
-            <p
-              className={`mt-2 text-sm leading-relaxed ${
-                plan.featured ? 'text-[rgb(10_10_10/0.62)]' : 'text-mute'
-              }`}
-            >
+            <p className={`mt-1 text-sm ${i === featuredIndex ? 'text-[rgb(10_10_10/0.62)]' : 'text-mute'}`}>
               {plan.for}
             </p>
-            <p
-              className={`mt-7 font-mono text-[1.375rem] leading-none tracking-[-0.02em] tabular-nums ${
-                plan.featured ? 'text-canvas' : 'text-ink'
-              }`}
-            >
-              {plan.price}
-            </p>
-            <p
-              className={`mt-2.5 font-mono text-xs uppercase tracking-[0.06em] ${
-                plan.featured ? 'text-[rgb(10_10_10/0.5)]' : 'text-mute'
-              }`}
-            >
-              {plan.duration}
-            </p>
-
-            <ul
-              className={`mt-7 flex-1 border-t ${plan.featured ? 'border-canvas/15' : 'border-hairline'}`}
-            >
-              {plan.features.map((feature) => (
-                <li
-                  key={feature}
-                  className={`relative border-b py-2.5 pl-4 text-sm leading-relaxed before:absolute before:top-[1.1em] before:left-0 before:h-px before:w-2 ${
-                    plan.featured
-                      ? 'border-canvas/15 text-[rgb(10_10_10/0.82)] before:bg-canvas/30'
-                      : 'border-hairline text-body before:bg-white/30'
+            <dl className="mt-4 border-t border-white/10">
+              {plans.compare.map((row) => (
+                <div
+                  key={`${plan.name}-${row.label}`}
+                  className={`flex items-baseline justify-between gap-4 border-b py-2.5 text-sm ${
+                    i === featuredIndex ? 'border-canvas/15' : 'border-hairline'
                   }`}
                 >
-                  {feature}
-                </li>
+                  <dt className={i === featuredIndex ? 'text-[rgb(10_10_10/0.6)]' : 'text-mute'}>{row.label}</dt>
+                  <dd
+                    className={`text-right font-mono tabular-nums ${
+                      i === featuredIndex ? 'text-canvas' : 'text-body'
+                    }`}
+                  >
+                    {row.values[i]}
+                  </dd>
+                </div>
               ))}
-            </ul>
-
-            <div className="mt-6">
-              <WhatsAppLink
-                className={`inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-full border px-4 py-2 text-sm transition-colors duration-200 ${
-                  plan.featured
-                    ? 'border-canvas/30 text-canvas hover:border-canvas/50 hover:bg-canvas/5'
-                    : 'border-hairline-strong text-ink hover:border-white/45 hover:bg-surface-2'
-                }`}
-                message={`Halo, saya tertarik paket ${plan.name} (${plan.price}).`}
-              >
-                Pilih paket {plan.name}
-              </WhatsAppLink>
-            </div>
+            </dl>
+            <WhatsAppLink
+              className={`mt-4 inline-flex min-h-10 w-full items-center justify-center rounded-full border px-4 py-2 text-sm transition-colors duration-200 ${
+                i === featuredIndex
+                  ? 'border-canvas/30 text-canvas hover:border-canvas/50 hover:bg-canvas/5'
+                  : 'border-hairline-strong text-ink hover:border-white/45 hover:bg-surface-2'
+              }`}
+              message={`Halo, saya tertarik paket ${plan.name} (${plan.price}).`}
+            >
+              Pilih {plan.name}
+            </WhatsAppLink>
           </div>
         ))}
       </div>
@@ -277,14 +344,63 @@ export function Plans() {
   )
 }
 
-export function Projects() {
-  if (!projects.length) return null
+export function Proof() {
   return (
     <section id="kerja" aria-labelledby="kerja-title" className={`${wrap} py-[clamp(3.5rem,6.5vw,5rem)]`}>
       <div data-reveal className="flex flex-wrap items-end justify-between gap-x-12 gap-y-5 border-b border-hairline pb-7">
         <div>
-          <p className={`${eyebrow} text-mute`}>Kerja</p>
+          <p className={`${eyebrow} text-mute`}>{proof.eyebrow}</p>
           <h2 id="kerja-title" className={h2}>
+            {proof.title}
+          </h2>
+        </div>
+        <p className={headNote}>{proof.lead}</p>
+      </div>
+
+      <div data-reveal-group className="mt-8 grid gap-4 lg:grid-cols-[1.65fr_0.85fr]">
+        {proof.shots.map((shot, i) => (
+          <figure
+            key={shot.src}
+            data-reveal-item
+            className={`overflow-hidden rounded-lg border border-hairline bg-surface ${
+              i === 0 ? '' : 'lg:row-span-1'
+            }`}
+          >
+            <div className="flex items-center gap-2 border-b border-hairline px-4 py-2.5">
+              <span className="h-1.5 w-1.5 rounded-full bg-white/25" />
+              <span className="h-1.5 w-1.5 rounded-full bg-white/25" />
+              <span className="h-1.5 w-1.5 rounded-full bg-white/25" />
+              <span className="ml-2 truncate font-mono text-[0.6875rem] uppercase tracking-[0.08em] text-mute">
+                {shot.label}
+              </span>
+            </div>
+            <img
+              src={shot.src}
+              alt={`Tangkapan layar ${shot.label}`}
+              width={i === 0 ? 1440 : 390}
+              height={i === 0 ? 900 : 844}
+              loading="lazy"
+              className={`w-full object-cover object-top ${i === 0 ? 'aspect-[16/10]' : 'aspect-[4/5] lg:mt-0'}`}
+            />
+          </figure>
+        ))}
+      </div>
+
+      <p data-reveal className="mt-4 text-[0.8125rem] text-mute">
+        {proof.note}
+      </p>
+    </section>
+  )
+}
+
+export function Projects() {
+  if (!projects.length) return null
+  return (
+    <section id="proyek" aria-labelledby="proyek-title" className={`${wrap} py-[clamp(3.5rem,6.5vw,5rem)]`}>
+      <div data-reveal className="flex flex-wrap items-end justify-between gap-x-12 gap-y-5 border-b border-hairline pb-7">
+        <div>
+          <p className={`${eyebrow} text-mute`}>Kerja</p>
+          <h2 id="proyek-title" className={h2}>
             Kerja terpilih
           </h2>
         </div>

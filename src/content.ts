@@ -124,6 +124,18 @@ export const plans = {
   title: 'Paket',
   note: 'Semua paket memakai desain custom. Tidak ada tema jadi yang dipakai ulang.',
   doubt: 'Belum yakin paket mana yang cocok? Kita bahas dulu, tanpa biaya.',
+  compare: [
+    { label: 'Harga', values: ['Rp1.900.000', 'Rp3.900.000', 'Rp7.500.000'], strong: true },
+    { label: 'Waktu pengerjaan', values: ['7 sampai 10 hari', '14 sampai 18 hari', '21 sampai 28 hari'] },
+    { label: 'Ukuran', values: ['1 halaman panjang', 'Sampai 6 halaman', 'Katalog dan halaman toko'] },
+    { label: 'Ubah isi sendiri lewat panel', values: ['Tidak', 'Ya', 'Ya'] },
+    { label: 'Blog atau artikel', values: ['Tidak', 'Ya', 'Ya'] },
+    { label: 'Pembayaran dan ongkir otomatis', values: ['Tidak', 'Tidak', 'Ya'] },
+    { label: 'Putaran revisi', values: ['2 kali', '3 kali', '3 kali'] },
+    { label: 'Garansi bug', values: ['30 hari', '60 hari', '60 hari'] },
+    { label: 'Latihan pemakaian', values: ['Panduan tertulis', '1 jam', '1,5 jam'] },
+  ],
+
   common: [
     'Domain .com selama 1 tahun',
     'Hosting dan SSL selama 1 tahun',
@@ -241,6 +253,18 @@ export const contact = {
   lead: 'Dua paragraf sudah cukup: usahamu bergerak di bidang apa, dan website seperti apa yang kamu bayangkan. Dari situ saya kirim perkiraan biaya dan waktu.',
   cta: { label: 'Chat lewat WhatsApp', message: 'Halo, saya mau konsultasi pembuatan website. Usaha saya:' },
   second: { label: 'Kirim email', href: `mailto:${studio.email}` },
+}
+
+
+export const proof = {
+  eyebrow: 'Bukti',
+  title: 'Bukan cuma klaim di halaman ini',
+  lead: 'Salah satu yang sudah jalan: HydraScript, dokumentasi untuk framework yang saya tulis sendiri. Situs statis, dibangun dengan cara yang sama seperti yang saya tawarkan di sini.',
+  shots: [
+    { src: '/contoh/hydrascript.png', label: 'hydrascript, tampilan desktop', year: '2026' },
+    { src: '/contoh/hydrascript-ponsel.png', label: 'hydrascript, tampilan ponsel', year: '2026' },
+  ],
+  note: 'Screenshot diambil langsung dari situsnya, bukan gambar tempelan.',
 }
 
 // Diisi setelah ada proyek nyata. Selama kosong, bagiannya tidak ditampilkan.
