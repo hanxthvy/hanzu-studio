@@ -4,6 +4,7 @@ import FaqItem from './FaqItem'
 import FoldText from './components/FoldText'
 import { useHeroIntro } from './lib/motion'
 import {
+  about,
   contact,
   faq,
   hero,
@@ -413,6 +414,39 @@ export function Faq() {
             <FaqItem q={item.q} a={item.a} />
           </div>
         ))}
+      </div>
+    </section>
+  )
+}
+
+export function About() {
+  return (
+    <section aria-labelledby="tentang-title" className="border-t border-hairline">
+      <div
+        data-reveal
+        className={`${wrap} grid gap-8 py-[clamp(3rem,5.5vw,4.5rem)] lg:grid-cols-[0.85fr_1.15fr] lg:gap-16`}
+      >
+        <div>
+          <p className={`${eyebrow} text-mute`}>{about.eyebrow}</p>
+          <h2
+            id="tentang-title"
+            className="mt-3 text-[clamp(1.6rem,2.8vw,2.3rem)] leading-[1.1] tracking-[-0.028em] text-ink"
+          >
+            {about.title}
+          </h2>
+        </div>
+        <div>
+          <p className="max-w-[54ch] text-base leading-relaxed text-body">{about.body}</p>
+          <p className="mt-4 max-w-[54ch] text-sm leading-relaxed text-mute">{about.fact}</p>
+          <a
+            className="mt-4 inline-block text-sm text-ink underline decoration-white/35 underline-offset-[0.3em] transition-colors hover:decoration-white"
+            href={about.link.href}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {about.link.label}
+          </a>
+        </div>
       </div>
     </section>
   )

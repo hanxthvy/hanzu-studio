@@ -79,11 +79,11 @@ export const hero = {
 }
 
 export const manifesto = {
-  eyebrow: 'Prinsip',
-  lead: 'Website bukan brosur yang selesai begitu diunggah.',
+  eyebrow: 'Kenapa ini penting',
+  lead: 'Website yang berhenti bekerja setelah diluncurkan.',
   body: [
-    'Ia harus bisa kamu perbarui sendiri, tetap terbaca di layar kecil, dan tidak runtuh saat ramai dikunjungi.',
-    'Itu standar kerja saya, bukan tambahan berbayar.',
+    'Yang paling sering saya temui: website jadi, lalu tidak pernah diperbarui karena hanya developernya yang bisa mengubah. Isinya basi, calon pembeli ragu, dan pesaing yang lebih rajin menyalip.',
+    'Yang saya bangun: kamu bisa mengganti teks, foto, dan produk sendiri, tanpa menunggu siapa pun.',
   ],
 }
 
@@ -109,12 +109,6 @@ export const services = {
       desc: 'Satu halaman fokus untuk iklan, peluncuran produk, atau pendaftaran acara.',
       price: 'Rp1.500.000',
       message: 'Halo, saya butuh landing page untuk kampanye.',
-    },
-    {
-      name: 'Sistem internal',
-      desc: 'Dashboard, pencatatan, dan alur kerja yang menggantikan tumpukan spreadsheet.',
-      price: 'Rp5.000.000',
-      message: 'Halo, saya butuh sistem internal.',
     },
     {
       name: 'Perawatan bulanan',
@@ -148,6 +142,7 @@ export const plans = {
     'Hosting dan SSL selama 1 tahun',
     'Kode sumber menjadi milikmu',
     'Pembayaran dua termin, 50 persen di awal',
+    'Tahun kedua: perpanjangan domain dan hosting sekitar Rp700.000',
   ],
   items: [
     {
@@ -244,8 +239,20 @@ export const faq = {
       a: 'Bisa, dan biayanya jadi lebih ringan. Kirim detail aksesnya saat konsultasi, saya periksa dulu apakah cukup untuk kebutuhanmu.',
     },
     {
-      q: 'Pakai teknologi apa?',
-      a: 'Untuk website yang butuh cepat dan rapi, saya pakai React dengan Vite atau Next.js. Kalau kamu ingin mengelola isi sendiri lewat panel yang familier, WordPress jadi pilihan yang masuk akal. Keputusan diambil setelah tahu kebutuhanmu, bukan sebelum.',
+      q: 'Kalau nanti mau tambah halaman atau fitur?',
+      a: 'Bisa kapan saja setelah website jalan. Penambahannya dihitung terpisah dan disepakati dulu harganya, jadi tidak ada tagihan yang datang tiba-tiba.',
+    },
+    {
+      q: 'Berapa biaya tahun kedua dan seterusnya?',
+      a: 'Perpanjangan domain dan hosting sekitar Rp700.000 per tahun, sudah termasuk SSL. Itu biaya di luar jasa, dibayar langsung ke penyedia, dan bisa kamu pegang sendiri kalau mau.',
+    },
+    {
+      q: 'Ada batas jumlah produk untuk toko online?',
+      a: 'Sampai 200 produk dan kapasitas yang cukup untuk sekitar 5.000 kunjungan per bulan. Kalau usahamu tumbuh melewati itu, kita bahas penyesuaiannya, bukan tiba-tiba berhenti.',
+    },
+    {
+      q: 'Kalau saya batalkan di tengah jalan?',
+      a: 'Uang muka tidak kembali karena slot waktunya sudah dipesan. Tapi semua yang sudah selesai menjadi milikmu, termasuk file desain dan kode yang sudah jadi.',
     },
     {
       q: 'Kalau butuh perubahan setelah masa garansi?',
@@ -256,13 +263,21 @@ export const faq = {
 
 export const contact = {
   eyebrow: 'Kontak',
-  title: ['Ceritakan usahamu.', 'Saya balas dengan angka.'],
+  title: ['Ceritakan usahamu.', 'Saya balas dengan rencana.'],
   lead: 'Dua paragraf sudah cukup: usahamu bergerak di bidang apa, dan website seperti apa yang kamu bayangkan. Dari situ saya kirim perkiraan biaya dan waktu.',
   cta: { label: 'Chat lewat WhatsApp', message: 'Halo, saya mau konsultasi pembuatan website. Usaha saya:' },
   second: { label: 'Kirim email', href: `mailto:${studio.email}` },
 }
 
 
+
+export const about = {
+  eyebrow: 'Yang mengerjakan',
+  title: 'Satu orang, bukan agensi',
+  body: 'Desain dan kodenya saya tulis sendiri, dari obrolan pertama sampai website naik. Tidak ada tim penjualan, tidak ada estafet ke orang lain yang belum pernah bicara denganmu.',
+  fact: 'Salah satu yang bisa kamu periksa sendiri: HydraScript, framework yang saya tulis dan rilis di npm.',
+  link: { label: 'Lihat HydraScript di npm', href: 'https://www.npmjs.com/package/hydrascript' },
+}
 
 // Diisi setelah ada proyek nyata. Selama kosong, bagiannya tidak ditampilkan.
 export const projects: Project[] = []
