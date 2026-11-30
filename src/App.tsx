@@ -33,7 +33,7 @@ function App() {
         Lompat ke konten
       </a>
 
-      <header className="fixed inset-x-0 top-0 z-[60] flex justify-center px-4 pt-3.5">
+      <header className="fixed inset-x-0 top-0 z-[60] hidden justify-center px-4 pt-3.5 md:flex">
         <div className="mx-auto w-full max-w-[1120px]">
           <GlassSurface
             className="w-full"

@@ -45,7 +45,7 @@ export function Hero() {
       <section
         ref={scope}
         aria-labelledby="hero-title"
-        className="relative mx-auto flex min-h-[100svh] w-full flex-col items-center justify-center bg-[radial-gradient(90%_62%_at_50%_0%,rgb(255_255_255/0.055),rgb(10_10_10/0)_62%)] px-5 pt-[clamp(104px,15vh,148px)] pb-[clamp(3rem,9vh,5rem)] text-center sm:px-8"
+        className="relative mx-auto flex min-h-[100svh] w-full flex-col items-center justify-center bg-[radial-gradient(90%_62%_at_50%_0%,rgb(255_255_255/0.055),rgb(10_10_10/0)_62%)] px-5 pt-14 pb-[clamp(3rem,9vh,5rem)] text-center sm:px-8 md:pt-[clamp(104px,15vh,148px)]"
       >
         <p data-hero-eyebrow className={`${eyebrow} text-body`}>{hero.eyebrow}</p>
 

@@ -1,6 +1,6 @@
 // Pindah bagian tanpa mengubah alamat di bilah browser.
 
-const offset = () => (window.innerWidth < 768 ? 80 : 92)
+const offset = () => (window.innerWidth < 768 ? 14 : 92)
 
 export function scrollToId(id: string) {
   if (id === 'atas') {
