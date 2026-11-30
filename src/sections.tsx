@@ -177,6 +177,8 @@ export function Services() {
 
 export function Plans() {
   const featuredIndex = plans.items.findIndex((plan) => plan.featured)
+  const mobileRows = plans.compare.filter((row) => row.mobile)
+  const value = (row: { values: string[] }, i: number) => row.values[i]
 
   return (
     <section id="paket" aria-labelledby="paket-title" className={`${wrap} py-[clamp(3.5rem,6.5vw,5rem)]`}>
@@ -190,13 +192,13 @@ export function Plans() {
         <p className={headNote}>{plans.note}</p>
       </div>
 
-      {/* Desktop: tabel perbandingan */}
-      <div data-reveal className="mt-8 hidden overflow-hidden rounded-lg border border-hairline lg:block">
-        <table className="w-full border-collapse text-left">
+      {/* Desktop */}
+      <div data-reveal className="mt-4 hidden lg:block">
+        <table className="w-full table-fixed border-collapse text-left">
           <caption className="sr-only">Perbandingan tiga paket pembuatan website</caption>
           <thead>
             <tr>
-              <th scope="col" className="w-[26%] border-b border-hairline px-5 py-5 align-bottom">
+              <th scope="col" className="w-[22%] pt-7 pb-6 align-bottom">
                 <span className="font-mono text-[0.6875rem] uppercase tracking-[0.1em] text-mute">
                   Yang kamu dapat
                 </span>
@@ -205,64 +207,57 @@ export function Plans() {
                 <th
                   key={plan.name}
                   scope="col"
-                  className={`w-[24.6%] border-b border-l px-5 py-5 align-bottom ${
-                    i === featuredIndex
-                      ? 'border-white/15 bg-ink text-canvas'
-                      : 'border-hairline bg-surface'
-                  }`}
+                  className="w-[26%] px-5 pt-7 pb-6 align-bottom"
+                  aria-current={i === featuredIndex ? 'true' : undefined}
                 >
-                  <span className="block text-xl leading-tight tracking-[-0.02em]">{plan.name}</span>
                   <span
-                    className={`mt-1.5 block text-xs leading-snug ${
-                      i === featuredIndex ? 'text-[rgb(10_10_10/0.62)]' : 'text-mute'
+                    className={`block font-mono text-[0.6875rem] uppercase tracking-[0.1em] ${
+                      i === featuredIndex ? 'text-accent' : 'text-mute'
                     }`}
                   >
-                    {plan.for}
+                    {i === featuredIndex ? 'Paling pas' : 'Paket'}
                   </span>
+                  <span className="mt-2 block text-xl leading-tight tracking-[-0.02em] text-ink">
+                    {plan.name}
+                  </span>
+                  <span className="mt-3 block font-mono text-lg leading-none text-ink tabular-nums">
+                    {plan.price}
+                  </span>
+                  <span className="mt-2 block text-xs text-mute">{plan.duration}</span>
                 </th>
               ))}
             </tr>
           </thead>
           <tbody>
-            {plans.compare.map((row) => (
-              <tr key={row.label}>
-                <th
-                  scope="row"
-                  className={`border-b border-hairline px-5 py-3.5 text-left text-sm font-normal ${
-                    row.strong ? 'text-ink' : 'text-mute'
-                  }`}
-                >
-                  {row.label}
-                </th>
-                {row.values.map((value, i) => (
-                  <td
-                    key={`${row.label}-${i}`}
-                    className={`border-b border-l px-5 py-3.5 font-mono text-sm tabular-nums ${
-                      i === featuredIndex
-                        ? 'border-white/15 bg-ink text-[rgb(10_10_10/0.85)]'
-                        : 'border-hairline text-body'
-                    } ${row.strong ? 'text-base' : ''}`}
-                  >
-                    <span className={i === featuredIndex && row.strong ? 'text-canvas' : undefined}>
-                      {value}
-                    </span>
-                  </td>
-                ))}
-              </tr>
-            ))}
-            <tr>
-              <td className="px-5 py-5" />
+            {plans.compare
+              .filter((row) => !row.strong)
+              .map((row) => (
+                <tr key={row.label} className="border-t border-hairline">
+                  <th scope="row" className="py-3.5 pr-4 text-left text-sm font-normal text-mute">
+                    {row.label}
+                  </th>
+                  {plans.items.map((plan, i) => (
+                    <td
+                      key={`${row.label}-${plan.name}`}
+                      className={`px-5 py-3.5 text-sm ${
+                        i === featuredIndex
+                          ? 'bg-white/[0.045] text-ink'
+                          : 'text-body'
+                      }`}
+                    >
+                      {value(row, i)}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            <tr className="border-t border-hairline">
+              <td className="py-5" />
               {plans.items.map((plan, i) => (
-                <td
-                  key={`cta-${plan.name}`}
-                  className={`border-l px-5 py-5 ${
-                    i === featuredIndex ? 'border-white/15 bg-ink' : 'border-hairline bg-surface'
-                  }`}
-                >
+                <td key={`cta-${plan.name}`} className={`px-5 pb-6 ${i === featuredIndex ? 'bg-white/[0.045]' : ''}`}>
                   <WhatsAppLink
                     className={`inline-flex min-h-10 w-full items-center justify-center rounded-full border px-4 py-2 text-sm transition-colors duration-200 ${
                       i === featuredIndex
-                        ? 'border-canvas/30 text-canvas hover:border-canvas/50 hover:bg-canvas/5'
+                        ? 'border-ink bg-ink text-canvas hover:border-[#fafaf7] hover:bg-[#fafaf7]'
                         : 'border-hairline-strong text-ink hover:border-white/45 hover:bg-surface-2'
                     }`}
                     message={`Halo, saya tertarik paket ${plan.name} (${plan.price}).`}
@@ -276,45 +271,36 @@ export function Plans() {
         </table>
       </div>
 
-      {/* Ponsel: satu blok per paket */}
-      <div data-reveal-group className="mt-8 grid gap-4 lg:hidden">
+      {/* Ponsel */}
+      <div data-reveal-group className="mt-6 grid gap-3 lg:hidden">
         {plans.items.map((plan, i) => (
           <div
             key={plan.name}
             data-reveal-item
             className={`rounded-lg border p-5 ${
-              i === featuredIndex ? 'border-ink bg-ink text-[rgb(10_10_10/0.82)]' : 'border-hairline bg-surface'
+              i === featuredIndex ? 'border-white/25 bg-surface-2' : 'border-hairline bg-surface'
             }`}
           >
-            <h3 className={`text-xl leading-tight ${i === featuredIndex ? 'text-canvas' : 'text-ink'}`}>
-              {plan.name}
-            </h3>
-            <p className={`mt-1 text-sm ${i === featuredIndex ? 'text-[rgb(10_10_10/0.62)]' : 'text-mute'}`}>
-              {plan.for}
-            </p>
-            <dl className="mt-4 border-t border-white/10">
-              {plans.compare.map((row) => (
-                <div
+            <div className="flex items-baseline justify-between gap-3">
+              <h3 className="text-lg leading-tight text-ink">{plan.name}</h3>
+              <span className="font-mono text-base text-ink tabular-nums">{plan.price}</span>
+            </div>
+            <p className="mt-1 text-sm text-mute">{plan.for}</p>
+            <ul className="mt-4 border-t border-hairline">
+              {mobileRows.map((row) => (
+                <li
                   key={`${plan.name}-${row.label}`}
-                  className={`flex items-baseline justify-between gap-4 border-b py-2.5 text-sm ${
-                    i === featuredIndex ? 'border-canvas/15' : 'border-hairline'
-                  }`}
+                  className="flex items-baseline justify-between gap-4 border-b border-hairline py-2.5 text-sm"
                 >
-                  <dt className={i === featuredIndex ? 'text-[rgb(10_10_10/0.6)]' : 'text-mute'}>{row.label}</dt>
-                  <dd
-                    className={`text-right font-mono tabular-nums ${
-                      i === featuredIndex ? 'text-canvas' : 'text-body'
-                    }`}
-                  >
-                    {row.values[i]}
-                  </dd>
-                </div>
+                  <span className="text-mute">{row.label}</span>
+                  <span className="text-right text-body">{value(row, i)}</span>
+                </li>
               ))}
-            </dl>
+            </ul>
             <WhatsAppLink
               className={`mt-4 inline-flex min-h-10 w-full items-center justify-center rounded-full border px-4 py-2 text-sm transition-colors duration-200 ${
                 i === featuredIndex
-                  ? 'border-canvas/30 text-canvas hover:border-canvas/50 hover:bg-canvas/5'
+                  ? 'border-ink bg-ink text-canvas hover:border-[#fafaf7] hover:bg-[#fafaf7]'
                   : 'border-hairline-strong text-ink hover:border-white/45 hover:bg-surface-2'
               }`}
               message={`Halo, saya tertarik paket ${plan.name} (${plan.price}).`}

@@ -27,6 +27,13 @@ export type Plan = {
   features: string[]
 }
 
+export type PlanRow = {
+  label: string
+  values: string[]
+  strong?: boolean
+  mobile?: boolean
+}
+
 export type Step = {
   name: string
   text: string
@@ -127,14 +134,14 @@ export const plans = {
   compare: [
     { label: 'Harga', values: ['Rp1.900.000', 'Rp3.900.000', 'Rp7.500.000'], strong: true },
     { label: 'Waktu pengerjaan', values: ['7 sampai 10 hari', '14 sampai 18 hari', '21 sampai 28 hari'] },
-    { label: 'Ukuran', values: ['1 halaman panjang', 'Sampai 6 halaman', 'Katalog dan halaman toko'] },
-    { label: 'Ubah isi sendiri lewat panel', values: ['Tidak', 'Ya', 'Ya'] },
-    { label: 'Blog atau artikel', values: ['Tidak', 'Ya', 'Ya'] },
-    { label: 'Pembayaran dan ongkir otomatis', values: ['Tidak', 'Tidak', 'Ya'] },
+    { label: 'Ukuran', values: ['1 halaman panjang', 'Sampai 6 halaman', 'Katalog dan halaman toko'], mobile: true },
+    { label: 'Ubah isi sendiri lewat panel', values: ['Tidak bisa', 'Bisa', 'Bisa'], mobile: true },
+    { label: 'Blog atau artikel', values: ['Tidak ada', 'Ada', 'Ada'] },
+    { label: 'Pembayaran dan ongkir otomatis', values: ['Tidak ada', 'Tidak ada', 'Ada'], mobile: true },
     { label: 'Putaran revisi', values: ['2 kali', '3 kali', '3 kali'] },
-    { label: 'Garansi bug', values: ['30 hari', '60 hari', '60 hari'] },
+    { label: 'Garansi bug', values: ['30 hari', '60 hari', '60 hari'], mobile: true },
     { label: 'Latihan pemakaian', values: ['Panduan tertulis', '1 jam', '1,5 jam'] },
-  ],
+  ] as PlanRow[],
 
   common: [
     'Domain .com selama 1 tahun',
